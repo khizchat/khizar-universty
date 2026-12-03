@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>KHIZAR GROUP OF EDUCATION | Official Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#101b35;--navy2:#172747;--gold:#c7a45b;--ink:#182338;--muted:#68758a;--bg:#f3f5f9;--line:#e4e8ef;--white:#fff;--green:#17845d;--red:#bd3b43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:650}.primary{background:var(--navy);color:white}.gold{background:var(--gold);color:#171717}.outline{background:white;border:1px solid var(--line);color:var(--ink)}.danger{background:#fff0f0;color:var(--red)}.muted{color:var(--muted)}.hidden{display:none!important}
+header{background:linear-gradient(115deg,var(--navy),#20375f);color:#fff;padding:22px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
+.brand{display:flex;gap:13px;align-items:center}.crest{width:48px;height:48px;border:1px solid #b99a5d;border-radius:14px;display:grid;place-items:center;color:#e2c47f;font-size:24px}.brand h1{font-size:17px;letter-spacing:.08em;margin:0}.brand p{font-size:11px;letter-spacing:.16em;color:#d2d9e5;margin:5px 0 0}.head-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+main{max-width:1200px;margin:30px auto;padding:0 18px}.hero{background:linear-gradient(120deg,#fff,#f8f6f0);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,38px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.eyebrow{font-size:11px;letter-spacing:.18em;color:#96763d;font-weight:800}.hero h2{font-size:clamp(25px,4vw,38px);margin:9px 0;color:var(--navy)}.hero p{max-width:650px;color:var(--muted);line-height:1.65;margin:0}.hero-mark{font-size:64px;color:#d2bd91;opacity:.8}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.stat,.panel,.material{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.stat strong{font-size:25px;color:var(--navy);display:block}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.toolbar input,.toolbar select,.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;min-width:0}.toolbar input{flex:1;min-width:180px}.layout{display:grid;grid-template-columns:310px 1fr;gap:18px;align-items:start}.panel h3{margin:0 0 14px;color:var(--navy)}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{width:100%}.field input[type=file]{padding:9px}.hint{font-size:11px;line-height:1.5;color:var(--muted)}.materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.material{display:flex;flex-direction:column;gap:9px}.material-top{display:flex;justify-content:space-between;gap:8px}.fileicon{width:40px;height:40px;border-radius:12px;background:#eef1f7;display:grid;place-items:center;font-size:19px}.material h4{margin:0;color:var(--navy);overflow-wrap:anywhere}.material p{margin:0;font-size:12px;color:var(--muted);line-height:1.5}.tag{display:inline-block;background:#f2f4f8;border-radius:30px;padding:5px 9px;font-size:10px;color:#536078;font-weight:700}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:7px}.actions button{font-size:12px;padding:8px 10px}.empty{grid-column:1/-1;text-align:center;padding:45px 20px;color:var(--muted);background:white;border:1px dashed #cbd2df;border-radius:16px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 16px}
+.modal-back{position:fixed;inset:0;background:#0c1730aa;display:grid;place-items:center;padding:18px;z-index:10}.modal{background:white;border-radius:18px;padding:24px;width:min(430px,100%);box-shadow:0 25px 80px #0003}.modal h3{margin-top:0;color:var(--navy)}.modal .field input{width:100%}.status{font-size:12px;margin-top:10px;min-height:18px}.status.error{color:var(--red)}.status.ok{color:var(--green)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.materials{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="crest">✦</div><div><h1>KHIZAR GROUP OF EDUCATION</h1><p>OFFICIAL EDUCATION PORTAL</p></div></div>
+ <div class="head-actions"><span id="userLabel" class="muted" style="color:#dbe2ef;font-size:12px">Not signed in</span><button class="gold" id="loginBtn">Admin / Student Login</button><button class="outline hidden" id="logoutBtn">Sign out</button></div>
+</header>
+<main>
+ <section class="hero"><div><div class="eyebrow">LEARN • GROW • ACHIEVE</div><h2>Knowledge for a brighter future.</h2><p>Access course resources, academic notes, books, assignments and learning materials through the official portal of Khizar Group of Education.</p></div><div class="hero-mark">✧</div></section>
+ <section class="stats"><div class="stat"><strong id="countMaterials">—</strong><span>Published resources</span></div><div class="stat"><strong id="countCourses">—</strong><span>Courses represented</span></div><div class="stat"><strong id="accountType">Guest</strong><span>Current access</span></div></section>
+ <div class="toolbar"><input id="search" placeholder="Search books, notes, subjects..."><select id="courseFilter"><option value="">All programmes</option></select><select id="typeFilter"><option value="">All file types</option><option>Book</option><option>Notes</option><option>Lecture</option><option>Assignment</option><option>Other</option></select></div>
+ <div class="layout">
+  <aside class="panel hidden" id="adminPanel">
+   <h3>Admin • Add resource</h3>
+   <form id="uploadForm">
+    <div class="field"><label>Resource title</label><input id="title" required maxlength="140" placeholder="e.g. Fundamentals of Nursing"></div>
+    <div class="field"><label>Programme / course</label><input id="course" required placeholder="e.g. BS Nursing"></div>
+    <div class="field"><label>Subject / semester</label><input id="subject" placeholder="e.g. Anatomy • Semester 1"></div>
+    <div class="field"><label>Resource type</label><select id="resourceType"><option>Book</option><option>Notes</option><option>Lecture</option><option>Assignment</option><option>Other</option></select></div>
+    <div class="field"><label>File (PDF, DOCX, DOC, image, etc.)</label><input id="file" type="file" required></div>
+    <button class="primary" style="width:100%" type="submit">Upload & publish</button>
+    <div id="uploadStatus" class="status"></div>
+   </form>
+   <p class="hint">This starter publishes immediately after a successful upload. Configure Supabase policies before using it with real student accounts.</p>
+  </aside>
+  <section><div class="materials" id="materials"><div class="empty">Connect your Supabase project to load published resources.</div></div></section>
+ </div>
+</main>
+<footer>© <span id="year"></span> KHIZAR GROUP OF EDUCATION · Founder: Muhammad Khizar</footer>
+<div class="modal-back hidden" id="authModal"><div class="modal">
+ <h3>Portal access</h3><p class="muted" style="font-size:13px">Sign in with your registered account, or create a student account.</p>
+ <form id="authForm"><div class="field"><label>Email address</label><input id="email" type="email" required autocomplete="email"></div><div class="field"><label>Password</label><input id="password" type="password" required minlength="6" autocomplete="current-password"></div>
+ <button class="primary" style="width:100%" type="submit" id="authSubmit">Sign in</button></form>
+ <button class="outline" style="width:100%;margin-top:9px" id="signupBtn">Create student account</button>
+ <button class="outline" style="width:100%;margin-top:9px" id="closeModal">Close</button><div id="authStatus" class="status"></div>
+</div></div>
+<script>
+/* SET THESE TWO VALUES from your NEW EDUCATION Supabase project.
+   Never put a service_role/secret key in this public HTML file. */
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const STORAGE_BUCKET = "learning-materials";
+const TABLE = "materials";
+let sb=null, currentUser=null, currentRole="guest", allMaterials=[];
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+function status(id,msg,type=""){const el=$(id);el.textContent=msg;el.className="status "+type}
+function configured(){return SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_")}
+function escapeHTML(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fileEmoji(name=""){const ext=name.split(".").pop().toLowerCase();return ({pdf:"📕",doc:"📘",docx:"📘",png:"🖼️",jpg:"🖼️",jpeg:"🖼️",webp:"🖼️",ppt:"📊",pptx:"📊",mp4:"🎬"})[ext]||"📄"}
+async function init(){
+ if(!configured()){renderConfigMessage();return}
+ try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data:{session}}=await sb.auth.getSession();if(session)await setUser(session.user);await loadMaterials();sb.auth.onAuthStateChange(async(_event,session)=>{if(session)await setUser(session.user);else clearUser();await loadMaterials()})}
+ catch(e){renderError(e.message)}
+}
+function renderConfigMessage(){ $("materials").innerHTML='<div class="empty">Supabase connection is not configured yet.<br><br>Open this file in a text editor and replace the two configuration values near the bottom of the file with your Education project URL and public anon/publishable key.</div>'}
+function renderError(msg){$("materials").innerHTML='<div class="empty">Connection error: '+escapeHTML(msg)+'</div>'}
+async function setUser(user){currentUser=user;currentRole="student";try{const {data}=await sb.from("profiles").select("role").eq("id",user.id).maybeSingle();if(data?.role==="admin")currentRole="admin"}catch(e){console.warn("Profile role lookup:",e.message)}$("userLabel").textContent=user.email;$("accountType").textContent=currentRole==="admin"?"Admin":"Student";$("loginBtn").classList.add("hidden");$("logoutBtn").classList.remove("hidden");$("adminPanel").classList.toggle("hidden",currentRole!=="admin")}
+function clearUser(){currentUser=null;currentRole="guest";$("userLabel").textContent="Not signed in";$("accountType").textContent="Guest";$("loginBtn").classList.remove("hidden");$("logoutBtn").classList.add("hidden");$("adminPanel").classList.add("hidden")}
+async function loadMaterials(){if(!sb)return;const {data,error}=await sb.from(TABLE).select("*").eq("published",true).order("created_at",{ascending:false});if(error){renderError(error.message);return}allMaterials=data||[];populateCourses();renderMaterials()}
+function populateCourses(){const sel=$("courseFilter"),keep=sel.value;const courses=[...new Set(allMaterials.map(x=>x.course).filter(Boolean))].sort();sel.innerHTML='<option value="">All programmes</option>'+courses.map(c=>'<option value="'+escapeHTML(c)+'">'+escapeHTML(c)+'</option>').join("");sel.value=keep}
+function renderMaterials(){const q=$("search").value.toLowerCase(),course=$("courseFilter").value,type=$("typeFilter").value;const items=allMaterials.filter(m=>(!q||[m.title,m.course,m.subject,m.resource_type].join(" ").toLowerCase().includes(q))&&(!course||m.course===course)&&(!type||m.resource_type===type));$("countMaterials").textContent=allMaterials.length;$("countCourses").textContent=new Set(allMaterials.map(m=>m.course).filter(Boolean)).size;if(!items.length){$("materials").innerHTML='<div class="empty">No published resources found.</div>';return}
+ $("materials").innerHTML=items.map(m=>{const canManage=currentRole==="admin";return '<article class="material"><div class="material-top"><div class="fileicon">'+fileEmoji(m.file_name||"")+'</div><span class="tag">'+escapeHTML(m.resource_type||"Resource")+'</span></div><h4>'+escapeHTML(m.title)+'</h4><p>'+escapeHTML(m.course||"")+(m.subject?" · "+escapeHTML(m.subject):"")+'</p><p class="muted">'+escapeHTML(m.file_name||"")+'</p><div class="actions"><button class="primary" data-open="'+escapeHTML(m.id)+'">Open / Download</button>'+(canManage?'<button class="danger" data-delete="'+escapeHTML(m.id)+'">Delete</button>':'')+'</div></article>'}).join("");
+ $("materials").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openFile(b.dataset.open));$("materials").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteFile(b.dataset.delete))}
+async function openFile(id){const m=allMaterials.find(x=>x.id===id);if(!m)return;const {data,error}=await sb.storage.from(STORAGE_BUCKET).createSignedUrl(m.storage_path,300);if(error){alert("Unable to open file: "+error.message);return}window.open(data.signedUrl,"_blank","noopener")}
+async function deleteFile(id){if(currentRole!=="admin"||!confirm("Delete this resource?"))return;const m=allMaterials.find(x=>x.id===id);if(!m)return;const {error:dbErr}=await sb.from(TABLE).delete().eq("id",id);if(dbErr){alert(dbErr.message);return}await sb.storage.from(STORAGE_BUCKET).remove([m.storage_path]);await loadMaterials()}
+$("loginBtn").onclick=()=>{$("authModal").classList.remove("hidden");status("authStatus","")};$("closeModal").onclick=()=>$("authModal").classList.add("hidden");
+$("logoutBtn").onclick=async()=>{await sb?.auth.signOut();clearUser();await loadMaterials()};
+$("authForm").onsubmit=async e=>{e.preventDefault();if(!sb){status("authStatus","Supabase is not configured.","error");return}const {data,error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)status("authStatus",error.message,"error");else{$("authModal").classList.add("hidden");await setUser(data.user);await loadMaterials()}};
+$("signupBtn").onclick=async()=>{if(!sb)return;const {data,error}=await sb.auth.signUp({email:$("email").value,password:$("password").value});status("authStatus",error?error.message:"Account request submitted. Check your email if confirmation is enabled.",error?"error":"ok");if(data.user&&!data.session)status("authStatus","Check your email to confirm your account.","ok")};
+$("uploadForm").onsubmit=async e=>{e.preventDefault();if(currentRole!=="admin"){status("uploadStatus","Admin access required.","error");return}const f=$("file").files[0];if(!f)return;status("uploadStatus","Uploading…");const safeName=f.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=currentUser.id+"/"+Date.now()+"-"+safeName;const {error:upErr}=await sb.storage.from(STORAGE_BUCKET).upload(path,f,{upsert:false});if(upErr){status("uploadStatus",upErr.message,"error");return}const {error:dbErr}=await sb.from(TABLE).insert({title:$("title").value.trim(),course:$("course").value.trim(),subject:$("subject").value.trim(),resource_type:$("resourceType").value,file_name:f.name,storage_path:path,published:true,uploaded_by:currentUser.id});if(dbErr){await sb.storage.from(STORAGE_BUCKET).remove([path]);status("uploadStatus",dbErr.message,"error");return}e.target.reset();status("uploadStatus","Published successfully.","ok");await loadMaterials()};
+["search","courseFilter","typeFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderMaterials));
+init();
+</script>
+</body>
+</html>
